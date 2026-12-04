@@ -1,0 +1,4 @@
+horizon_k,as_of_date,last_complete_event_day,note
+10,2026-12-04,2026-11-19,event_day + 10 sessions must be <= as_of_date (SPY calendar actually returned)
+30,2026-12-04,2026-10-22,event_day + 30 sessions must be <= as_of_date (SPY calendar actually returned)
+60,2026-12-04,2026-09-10,event_day + 60 sessions must be <= as_of_date (SPY calendar actually returned)

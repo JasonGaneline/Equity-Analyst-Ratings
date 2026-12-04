@@ -1,0 +1,7 @@
+stage,count,note
+raw_yahoo_rows,22568,"yahoo_raw_all_history.csv (full Yahoo history, pre-window)"
+cleaned_window_rows,12907,"actions_2023_on_clean.csv (2023-01-01..2026-10-31, deduped in verify_analyst_data.py)"
+directional_actions,10283,direction != 0 (rating change or price-target move)
+direction_zero_actions,2624,"direction == 0; kept in direction0_audit.csv, excluded from event sample"
+true_rating_changes,748,"action in {up, down} (fallback sample)"
+event_days,4576,"event_days.csv: one row per (ticker, event_day) from directional actions"

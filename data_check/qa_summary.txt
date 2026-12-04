@@ -1,0 +1,49 @@
+Week 2 analyst QA summary
+==========================
+Raw Yahoo rows:              22,568
+Cleaned window rows:         12,907
+Directional actions:         10,283 (79.7%)
+Direction == 0 (audit file): 2,624 (20.3%)
+True upgrades/downgrades:    748
+Event-days (stock x day):    4,576
+Price target new+prior:      88.9%
+Date-only timestamps:        0 (session=no_time)
+
+Action mix:
+action
+main    9846
+reit    1888
+init     425
+up       411
+down     337
+
+Session mix:
+session
+pre_market     0.494
+intraday       0.482
+after_close    0.025
+
+Direction mix:
+direction
+ 1    7364
+-1    2919
+ 0    2624
+
+To-grade tier mix:
+to_grade_tier
+bullish      10177
+neutral       2479
+bearish        246
+ambiguous        5
+
+From-grade tier mix:
+from_grade_tier
+bullish      9112
+neutral      2254
+missing      1327
+bearish       210
+ambiguous       4
+
+Unmapped labels (must be Mixed only): ['Mixed']
+Ambiguous to_grade rows: 5
+Missing from_grade rows: 1327

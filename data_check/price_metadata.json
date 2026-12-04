@@ -1,0 +1,72 @@
+{
+  "requested_start": "2023-01-01",
+  "requested_end": "2027-03-31",
+  "as_of_date": "2026-12-04",
+  "generated_utc": "2026-12-04T21:15:53.091220+00:00",
+  "tickers": [
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "META",
+    "NVDA",
+    "AMD",
+    "AVGO",
+    "MU",
+    "MRVL",
+    "TSM",
+    "AMAT",
+    "LRCX",
+    "KLAC",
+    "QCOM",
+    "INTC",
+    "ANET",
+    "SMCI",
+    "DELL",
+    "VRT",
+    "CSCO",
+    "CRM",
+    "NOW",
+    "ADBE",
+    "SNOW",
+    "WDAY",
+    "INTU",
+    "DDOG",
+    "MDB",
+    "TEAM",
+    "HUBS",
+    "ZS",
+    "CRWD",
+    "PANW",
+    "OKTA",
+    "PLTR",
+    "ORCL",
+    "SPY"
+  ],
+  "n_tickers": 37,
+  "failures": [],
+  "n_price_rows": 36445,
+  "spy_n_sessions": 985,
+  "spy_first": "2023-01-03",
+  "spy_last": "2026-12-04",
+  "cutoffs": [
+    {
+      "horizon_k": 10,
+      "as_of_date": "2026-12-04",
+      "last_complete_event_day": "2026-11-19",
+      "note": "event_day + 10 sessions must be <= as_of_date (SPY calendar actually returned)"
+    },
+    {
+      "horizon_k": 30,
+      "as_of_date": "2026-12-04",
+      "last_complete_event_day": "2026-10-22",
+      "note": "event_day + 30 sessions must be <= as_of_date (SPY calendar actually returned)"
+    },
+    {
+      "horizon_k": 60,
+      "as_of_date": "2026-12-04",
+      "last_complete_event_day": "2026-09-10",
+      "note": "event_day + 60 sessions must be <= as_of_date (SPY calendar actually returned)"
+    }
+  ],
+  "warning": "Requested end is in the future; Yahoo returns only actual closes. Post windows beyond as_of_date do not exist yet and must be flagged, not filled."
+}

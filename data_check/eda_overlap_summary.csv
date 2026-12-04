@@ -1,0 +1,15 @@
+stat,value
+min_gap_sessions,median=2
+min_gap_sessions,mean=3.27
+min_gap_sessions,p90=8
+min_gap_sessions,max=47
+min_gap_sessions,"n_events=4,576"
+clean_before_10,1001
+clean_after_10,1001
+clean_before_30,230
+clean_after_30,230
+clean_before_60,49
+clean_after_60,49
+n_reports_mean,2.247159090909091
+pct_multi_report_day,0.274256993006993
+pct_mixed_day,0.059877622377622376

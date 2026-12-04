@@ -1,0 +1,30 @@
+Week 2 EDA summary (descriptive only -- no significance tests yet)
+=====================================================================
+Cleaned actions: 12,907 | Event-days: 4,576 | Events with returns: 4,576
+As-of price date: 2026-12-04 | Last complete event_day: +10=2026-11-19, +30=2026-10-22, +60=2026-09-10
+
+Coverage by group:
+      group  n_actions  n_rating_changes  pct_pt_both  pct_directional  n_event_days  mean_reports_per_day  pct_mixed
+ai_hardware       4441               285     0.887413         0.821211          1770              2.060452   0.053672
+hyperscaler       2096                59     0.890267         0.748569           679              2.310751   0.061856
+   software       6370               404     0.889796         0.795447          2127              2.382228   0.064410
+
+Descriptive sign-adjusted before/after means (all groups):
+ horizon_k  n_both_complete  mean_sign_pre  mean_sign_post
+        10             4528       0.053629        0.003580
+        30             4407       0.140347        0.011579
+        60             4136       0.243148        0.027362
+
+Overlap: median gap to nearest event = 2 sessions; clean-before/after at k=60: 49 events each side. Multi-report days: 27.4%; mixed days: 6.0%.
+
+Price/return completeness by horizon:
+ horizon_k  n_events  n_pre_complete  n_post_complete  pct_post_complete  n_both_complete
+        10      4576            4528             4576           1.000000             4528
+        30      4576            4443             4540           0.992133             4407
+        60      4576            4342             4370           0.954983             4136
+
+Timestamps: pre-market 49.4%, intraday 48.2%, after-close 2.5%; date-only 0 rows.
+
+4 figures written to data_check/figures/
+NOTE: before/after numbers above are EDA descriptives. Formal tests, CIs,
+and ML models are Weeks 3-4.

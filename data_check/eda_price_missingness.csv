@@ -1,0 +1,4 @@
+horizon_k,n_events,n_pre_complete,n_post_complete,pct_post_complete,n_both_complete
+10,4576,4528,4576,1.0,4528
+30,4576,4443,4540,0.9921328671328672,4407
+60,4576,4342,4370,0.9549825174825176,4136
