@@ -1,0 +1,29 @@
+{
+  "10": {
+    "horizon_k": 10,
+    "cut_day": "2025-12-05",
+    "first_test_spy_pos": 734,
+    "n_train": 2983,
+    "n_test": 1305,
+    "leakage_guard": "train spy_pos + 10 < first_test_spy_pos",
+    "rf_report": "              precision    recall  f1-score   support\n\n        down      0.472     0.524     0.497       634\n          up      0.498     0.447     0.471       671\n\n    accuracy                          0.484      1305\n   macro avg      0.485     0.485     0.484      1305\nweighted avg      0.486     0.484     0.484      1305\n"
+  },
+  "30": {
+    "horizon_k": 30,
+    "cut_day": "2025-12-01",
+    "first_test_spy_pos": 730,
+    "n_train": 2856,
+    "n_test": 1299,
+    "leakage_guard": "train spy_pos + 30 < first_test_spy_pos",
+    "rf_report": "              precision    recall  f1-score   support\n\n        down      0.529     0.442     0.481       670\n          up      0.494     0.580     0.534       629\n\n    accuracy                          0.509      1299\n   macro avg      0.511     0.511     0.507      1299\nweighted avg      0.512     0.509     0.507      1299\n"
+  },
+  "60": {
+    "horizon_k": 60,
+    "cut_day": "2025-10-27",
+    "first_test_spy_pos": 706,
+    "n_train": 2606,
+    "n_test": 1243,
+    "leakage_guard": "train spy_pos + 60 < first_test_spy_pos",
+    "rf_report": "              precision    recall  f1-score   support\n\n        down      0.471     0.386     0.424       570\n          up      0.549     0.633     0.588       673\n\n    accuracy                          0.520      1243\n   macro avg      0.510     0.509     0.506      1243\nweighted avg      0.513     0.520     0.513      1243\n"
+  }
+}

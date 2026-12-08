@@ -6,13 +6,8 @@ missingness, and preliminary sign-adjusted before/after means by group.
 Formal significance tests, confidence intervals, final plots, and ML models
 belong to Weeks 3-4 and are NOT done here.
 
-Outputs (data_check/):
-  eda_summary.txt                  narrative summary (also printed)
-  eda_coverage_by_group.csv        actions/events/rating-changes/PT coverage by group
-  eda_before_after_by_group.csv    descriptive sign-adjusted pre/post means by group x horizon
-  eda_overlap_summary.csv          gap distribution + clean-flag counts
-  eda_price_missingness.csv        return completeness by horizon
-  figures/*.png                    descriptive charts (if matplotlib available)
+Reads graded inputs from datasets/; writes EDA-only outputs to data_check/:
+  eda_summary.txt, eda_*.csv, figures/*.png
 
 Usage:
   python eda_week2.py
@@ -23,6 +18,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+DATASETS = Path("datasets")
 OUT = Path("data_check")
 FIG = OUT / "figures"
 HORIZONS = [10, 30, 60]
@@ -32,11 +28,11 @@ def main():
     OUT.mkdir(exist_ok=True)
     FIG.mkdir(exist_ok=True)
 
-    actions = pd.read_csv(OUT / "actions_week2_final.csv")
-    events = pd.read_csv(OUT / "event_days.csv")
-    evr = pd.read_csv(OUT / "events_with_returns.csv")
-    missing = pd.read_csv(OUT / "return_missingness_by_horizon.csv")
-    cutoffs = pd.read_csv(OUT / "price_cutoffs.csv")
+    actions = pd.read_csv(DATASETS / "actions_week2_final.csv")
+    events = pd.read_csv(DATASETS / "event_days.csv")
+    evr = pd.read_csv(DATASETS / "events_with_returns.csv")
+    missing = pd.read_csv(DATASETS / "return_missingness_by_horizon.csv")
+    cutoffs = pd.read_csv(DATASETS / "price_cutoffs.csv")
 
     # ---- Coverage by group ----
     cov = actions.groupby("group").agg(

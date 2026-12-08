@@ -1,0 +1,10 @@
+{
+  "source": "C:\\Documents\\CS439\\Equity_Analyst_Ratings\\datasets\\events_with_returns.csv",
+  "horizons": [
+    10,
+    30,
+    60
+  ],
+  "primary_horizon": 30,
+  "note": "Incomplete windows excluded per horizon; SE clustered by ticker."
+}

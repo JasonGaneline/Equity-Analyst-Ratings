@@ -1,0 +1,17 @@
+Experiment 1 (predict analyst direction from pre returns)
+Chronological split; train events before 2025-12-05; n_train=2988, n_test=1283
+
+              model  accuracy   f1_pos   f1_neg  f1_macro  n_test  pred_pos_rate  true_pos_rate
+  majority_baseline  0.696804 0.821314 0.000000  0.410657    1283       1.000000       0.696804
+logistic_regression  0.822292 0.864286 0.742664  0.803475    1283       0.612627       0.696804
+      random_forest  0.830865 0.872876 0.747381  0.810129    1283       0.633671       0.696804
+
+RF classification report:
+              precision    recall  f1-score   support
+
+         neg      0.683     0.825     0.747       389
+         pos      0.916     0.833     0.873       894
+
+    accuracy                          0.831      1283
+   macro avg      0.800     0.829     0.810      1283
+weighted avg      0.846     0.831     0.835      1283

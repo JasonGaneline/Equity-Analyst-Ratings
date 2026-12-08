@@ -1,8 +1,8 @@
 """
 build_returns.py -- Week 2 event-return features (CS439)
 
-Joins stock-day events (data_check/event_days.csv) to daily adjusted closes
-(data_check/prices_daily.csv) and computes, for day 0 = event_day with
+Joins stock-day events (datasets/event_days.csv) to daily adjusted closes
+(datasets/prices_daily.csv) and computes, for day 0 = event_day with
 P0 = adjusted close on event_day:
 
   Pre-k  = P0 / P(-k) - 1      ("did analysts follow?")
@@ -20,8 +20,8 @@ No lookahead: pre features use only prices on/before event_day; post
 returns are outcomes only. Missing windows are NaN + flag, never filled.
 
 Outputs:
-  data_check/events_with_returns.csv
-  data_check/return_missingness_by_horizon.csv
+  datasets/events_with_returns.csv
+  datasets/return_missingness_by_horizon.csv
 
 Usage:
   python build_returns.py
@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-OUT = Path("data_check")
+DATASETS = Path("datasets")
 HORIZONS = [10, 30, 60]
 PATH = range(-60, 61)
 
@@ -58,9 +58,9 @@ def ret(prices, pos, k, side):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
-    events = pd.read_csv(OUT / "event_days.csv")
-    prices = pd.read_csv(OUT / "prices_daily.csv")
+    DATASETS.mkdir(exist_ok=True)
+    events = pd.read_csv(DATASETS / "event_days.csv")
+    prices = pd.read_csv(DATASETS / "prices_daily.csv")
     events["event_day"] = pd.to_datetime(events["event_day"])
     prices["date"] = pd.to_datetime(prices["date"])
 
@@ -158,7 +158,7 @@ def main():
     over_cols = ["gap_prev_sessions", "gap_next_sessions", "min_gap_sessions", "vol_pre30"] + \
                 [c for c in res.columns if c.startswith("clean_")]
     res = res[base + ret_cols + path_cols + over_cols]
-    res.to_csv(OUT / "events_with_returns.csv", index=False)
+    res.to_csv(DATASETS / "events_with_returns.csv", index=False)
 
     # Missingness summary per horizon
     mrows = []
@@ -172,7 +172,7 @@ def main():
             "n_both_complete": int((res[f"pre_complete_{k}"] & res[f"post_complete_{k}"]).sum()),
         })
     miss = pd.DataFrame(mrows)
-    miss.to_csv(OUT / "return_missingness_by_horizon.csv", index=False)
+    miss.to_csv(DATASETS / "return_missingness_by_horizon.csv", index=False)
 
     print(f"Events: {len(res):,} | event_day in ticker prices: {int(res['event_day_in_prices'].sum()):,}"
           f" | event_day is SPY session: {int(res['event_is_session'].sum()):,}")

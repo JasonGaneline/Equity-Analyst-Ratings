@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-12-08T16:43:36.359367+00:00",
+  "steps": {
+    "event_study": "PASS",
+    "experiment1": "PASS",
+    "experiment2": "PASS"
+  },
+  "finished_utc": "2026-12-08T16:44:18.641934+00:00",
+  "overall": "PASS"
+}

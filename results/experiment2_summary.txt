@@ -1,0 +1,11 @@
+Experiment 2 (predict post-return sign; price-only vs analyst-augmented)
+=======================================================================
+ horizon_k       feature_set  accuracy  f1_macro  n_test
+        10        price_only  0.481992  0.481700    1305
+        10 analyst_augmented  0.484291  0.483981    1305
+        30        price_only  0.471901  0.471788    1299
+        30 analyst_augmented  0.508853  0.507463    1299
+        60        price_only  0.518101  0.505029    1243
+        60 analyst_augmented  0.519710  0.506146    1243
+
+Full metrics written to experiment2_metrics.csv

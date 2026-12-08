@@ -1,0 +1,14 @@
+{
+  "experiment": 1,
+  "target": "analyst action direction (+1 pos / 0 neg from net_direction)",
+  "features": [
+    "pre_ret_10",
+    "pre_ret_30",
+    "pre_ret_60"
+  ],
+  "train_end_before": "2025-12-05",
+  "n_train": 2988,
+  "n_test": 1283,
+  "majority_label": 1,
+  "classification_report_rf": "              precision    recall  f1-score   support\n\n         neg      0.683     0.825     0.747       389\n         pos      0.916     0.833     0.873       894\n\n    accuracy                          0.831      1283\n   macro avg      0.800     0.829     0.810      1283\nweighted avg      0.846     0.831     0.835      1283\n"
+}

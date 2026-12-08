@@ -33,7 +33,8 @@ import pandas as pd
 
 START_DATE = "2023-01-01"
 END_DATE = "2026-10-31"          # leave room for +60 trading-day post windows
-OUT = Path("data_check")
+OUT = Path("data_check")         # rebuild intermediates (raw/clean)
+DATASETS = Path("datasets")      # graded analysis inputs (no duplicates)
 
 # --- Universe (edit to match your final list; chosen by business type as of Jan 2023) ---
 GROUPS = {
@@ -215,6 +216,7 @@ def probe_massive(key):
 
 def main():
     OUT.mkdir(exist_ok=True)
+    DATASETS.mkdir(exist_ok=True)
     tickers = [t for ts in GROUPS.values() for t in ts]
     group_of = {t: g for g, ts in GROUPS.items() for t in ts}
 
@@ -246,11 +248,11 @@ def main():
     df.to_csv(OUT / "actions_2023_on_clean.csv", index=False)
 
     rep = coverage_report(df)
-    rep.to_csv(OUT / "coverage_by_ticker.csv")
+    rep.to_csv(DATASETS / "coverage_by_ticker.csv")
 
     usable = df[df["direction"] != 0]
     ev = collapse_to_event_days(usable)
-    ev.to_csv(OUT / "event_days.csv", index=False)
+    ev.to_csv(DATASETS / "event_days.csv", index=False)
     overlap30, isolated30 = overlap_stats(ev, trading_days, window=30)
 
     # ---------------- Summary ----------------
@@ -299,7 +301,8 @@ def main():
         print("FALLBACK: price targets too sparse -> run the upgrade/downgrade-only design.")
     else:
         print("BLOCKED: too few rating changes -> widen universe or buy 1 month of Benzinga via Massive.")
-    print(f"CSV outputs written to {OUT.resolve()}")
+    print(f"Intermediates written to {OUT.resolve()}")
+    print(f"Graded inputs written to {DATASETS.resolve()}")
 
 
 if __name__ == "__main__":

@@ -1,13 +1,13 @@
 """
 finalize_analyst.py -- Week 2 analyst cleaning finalization (CS439)
 
-Reads the Week 1 outputs in data_check/ and produces the final Week 2
+Reads Week 1 intermediates in data_check/ and produces the final Week 2
 analyst layer WITHOUT re-pulling from Yahoo:
 
-  data_check/actions_week2_final.csv   all cleaned actions + standardized tiers
-  data_check/direction0_audit.csv      actions with direction == 0 (excluded from events)
-  data_check/qa_reconciliation.csv     stage-by-stage row reconciliation
-  data_check/qa_summary.txt            human-readable QA summary
+  datasets/actions_week2_final.csv   all cleaned actions + standardized tiers
+  datasets/qa_reconciliation.csv     stage-by-stage row reconciliation
+  data_check/direction0_audit.csv    actions with direction == 0 (excluded from events)
+  data_check/qa_summary.txt          human-readable QA summary
 
 Decisions (see README.md):
   - Event direction is NOT redefined here. It stays as in verify_analyst_data.py:
@@ -25,7 +25,8 @@ from pathlib import Path
 
 import pandas as pd
 
-OUT = Path("data_check")
+BUILD = Path("data_check")   # rebuild intermediates / audits
+DATASETS = Path("datasets")  # graded analysis inputs
 
 # --- Deterministic rating-label -> tier map (descriptive only) ---
 BULLISH = {
@@ -57,11 +58,12 @@ def to_tier(label):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
+    BUILD.mkdir(exist_ok=True)
+    DATASETS.mkdir(exist_ok=True)
 
-    raw = pd.read_csv(OUT / "yahoo_raw_all_history.csv")
-    clean = pd.read_csv(OUT / "actions_2023_on_clean.csv")
-    events = pd.read_csv(OUT / "event_days.csv")
+    raw = pd.read_csv(BUILD / "yahoo_raw_all_history.csv")
+    clean = pd.read_csv(BUILD / "actions_2023_on_clean.csv")
+    events = pd.read_csv(DATASETS / "event_days.csv")
 
     df = clean.copy()
     df["to_grade_tier"] = df["to_grade"].map(to_tier)
@@ -73,10 +75,10 @@ def main():
     df["has_pt_new"] = df["pt_new"].notna()
     df["in_analysis"] = df["direction"] != 0
 
-    df.to_csv(OUT / "actions_week2_final.csv", index=False)
+    df.to_csv(DATASETS / "actions_week2_final.csv", index=False)
 
     audit = df[df["direction"] == 0].copy()
-    audit.to_csv(OUT / "direction0_audit.csv", index=False)
+    audit.to_csv(BUILD / "direction0_audit.csv", index=False)
 
     # --- QA: unmapped labels must be only Mixed/missing ---
     all_labels = set(df["to_grade"].dropna().unique()) | set(df["from_grade"].dropna().unique())
@@ -106,7 +108,7 @@ def main():
         {"stage": "event_days", "count": n_events,
          "note": "event_days.csv: one row per (ticker, event_day) from directional actions"},
     ])
-    recon.to_csv(OUT / "qa_reconciliation.csv", index=False)
+    recon.to_csv(DATASETS / "qa_reconciliation.csv", index=False)
 
     lines = []
     lines.append("Week 2 analyst QA summary")
@@ -138,11 +140,12 @@ def main():
     lines.append(f"Unmapped labels (must be Mixed only): {unmapped}")
     lines.append(f"Ambiguous to_grade rows: {int((df['to_grade_tier'] == 'ambiguous').sum())}")
     lines.append(f"Missing from_grade rows: {int((df['from_grade_tier'] == 'missing').sum())}")
-    (OUT / "qa_summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (BUILD / "qa_summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print("\n".join(lines))
-    print(f"\nWrote: actions_week2_final.csv ({len(df):,} rows), "
-          f"direction0_audit.csv ({len(audit):,} rows), qa_reconciliation.csv, qa_summary.txt")
+    print(f"\nWrote: datasets/actions_week2_final.csv ({len(df):,} rows), "
+          f"data_check/direction0_audit.csv ({len(audit):,} rows), "
+          f"datasets/qa_reconciliation.csv, data_check/qa_summary.txt")
 
 
 if __name__ == "__main__":

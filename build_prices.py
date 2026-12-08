@@ -16,11 +16,11 @@ CRITICAL as-of handling (see README.md):
   the +60 buffer matures (late Jan 2027 for late-Oct 2026 events) or
   disclose the truncated sample.
 
-Outputs (data_check/):
-  prices_daily.csv     ticker, date, adj_close, volume (36 tickers + SPY)
-  price_coverage.csv   per-ticker n / first / last / missing vs SPY / nulls
-  price_cutoffs.csv    horizon k, as_of_date, last_complete_event_day_k
-  price_metadata.json  requested window, as-of date, ticker list, row counts
+Outputs:
+  datasets/prices_daily.csv     ticker, date, adj_close, volume (36 tickers + SPY)
+  datasets/price_cutoffs.csv    horizon k, as_of_date, last_complete_event_day_k
+  datasets/price_metadata.json  requested window, as-of date, ticker list, row counts
+  data_check/price_coverage.csv per-ticker n / first / last / missing vs SPY / nulls
 
 Usage:
   pip install yfinance pandas
@@ -38,7 +38,8 @@ from verify_analyst_data import GROUPS
 
 START_DATE = "2023-01-01"
 REQUESTED_END = "2027-03-31"  # deliberately in the future; Yahoo returns only actuals
-OUT = Path("data_check")
+DATASETS = Path("datasets")   # graded analysis inputs
+BUILD = Path("data_check")    # rebuild diagnostics only
 HORIZONS = [10, 30, 60]
 
 
@@ -59,7 +60,8 @@ def download_one(ticker):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
+    DATASETS.mkdir(exist_ok=True)
+    BUILD.mkdir(exist_ok=True)
     tickers = [t for ts in GROUPS.values() for t in ts]
     all_tickers = tickers + ["SPY"]
 
@@ -81,7 +83,7 @@ def main():
 
     prices = prices.sort_values(["ticker", "date"]).reset_index(drop=True)
     prices["date"] = pd.to_datetime(prices["date"]).dt.date.astype(str)
-    prices.to_csv(OUT / "prices_daily.csv", index=False)
+    prices.to_csv(DATASETS / "prices_daily.csv", index=False)
 
     # Trading calendar = SPY dates actually returned (never assumed future dates)
     spy = prices[prices["ticker"] == "SPY"]["date"]
@@ -109,7 +111,7 @@ def main():
             "missing_examples": ",".join(str(d.date()) for d in missing[:5]),
         })
     cov = pd.DataFrame(rows)
-    cov.to_csv(OUT / "price_coverage.csv", index=False)
+    cov.to_csv(BUILD / "price_coverage.csv", index=False)
 
     # Dynamic completeness cutoffs: last event_day with a full +k window
     cut_rows = []
@@ -125,7 +127,7 @@ def main():
             "note": f"event_day + {k} sessions must be <= as_of_date (SPY calendar actually returned)",
         })
     cutoffs = pd.DataFrame(cut_rows)
-    cutoffs.to_csv(OUT / "price_cutoffs.csv", index=False)
+    cutoffs.to_csv(DATASETS / "price_cutoffs.csv", index=False)
 
     meta = {
         "requested_start": START_DATE,
@@ -143,7 +145,7 @@ def main():
         "warning": "Requested end is in the future; Yahoo returns only actual closes. "
                    "Post windows beyond as_of_date do not exist yet and must be flagged, not filled.",
     }
-    (OUT / "price_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    (DATASETS / "price_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
     print(f"Tickers: {len(all_tickers)} | failures: {failures if failures else 'none'}")
     print(f"Price rows: {len(prices):,} | SPY sessions: {len(cal):,} "
@@ -152,7 +154,8 @@ def main():
     print(cov.tail(8).to_string(index=False))
     print("\nCompleteness cutoffs (last event_day with a full +k window):")
     print(cutoffs.to_string(index=False))
-    print(f"\nWrote prices_daily.csv, price_coverage.csv, price_cutoffs.csv, price_metadata.json to {OUT.resolve()}")
+    print(f"\nWrote datasets/prices_daily.csv, price_cutoffs.csv, price_metadata.json")
+    print(f"Wrote data_check/price_coverage.csv")
 
 
 if __name__ == "__main__":

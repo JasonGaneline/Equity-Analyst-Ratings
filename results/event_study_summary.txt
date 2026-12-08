@@ -1,0 +1,6 @@
+Event-study summary (offline, frozen datasets/)
+===============================================
+Primary horizon k=30: n=4335 events, 36 tickers.
+Mean sign-pre=0.1403, sign-post=0.0116, diff(pre-post)=0.1288 (clustered 95% CI [0.1104, 0.1472]).
+CI excludes zero: True; paired t p=6.004e-204.
+Positive diff supports the lag/follow hypothesis (pre moves exceed post moves).

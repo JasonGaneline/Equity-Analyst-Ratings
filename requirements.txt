@@ -1,0 +1,8 @@
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+scipy>=1.11
+matplotlib>=3.7
+# Optional (only for live Yahoo refresh scripts — NOT required to grade):
+# yfinance>=0.2
+# requests>=2.31
