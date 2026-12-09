@@ -15,8 +15,8 @@ python run_analysis.py
 
 This runs:
 1. Formal event-study (sign-adjusted pre vs post returns, clustered CIs)
-2. Experiment 1 — predict analyst direction from pre-report returns (majority / LR / RF)
-3. Experiment 2 — predict post-return sign; price-only vs analyst-augmented (majority / LR / RF)
+2. Experiment 1 — predict analyst direction from pre-report returns (majority / logistic regression / random forest)
+3. Experiment 2 — predict post-return sign; price-only vs analyst-augmented (majority / logistic regression / random forest)
 
 Outputs land in `results/` (tables + `results/figures/`).  
 Status file: `results/reproducibility_status.json` (`overall: PASS` expected).
@@ -45,7 +45,7 @@ The repo has four layers: **(1) graded analysis**, **(2) frozen data**, **(3) op
 | `code/paths.py` | Shared paths to `datasets/` and `results/`. |
 | `code/event_study.py` | Sign-adjusted pre vs post tests at 10/30/60 days; ticker-clustered CIs; clean-before/after robustness; figures. |
 | `code/experiment1.py` | Predict analyst-event direction from pre-report returns (majority / logistic regression / random forest; chronological split). |
-| `code/experiment2.py` | Predict post-return sign; price-only vs analyst-augmented features; leakage guard on train windows; LR / RF. |
+| `code/experiment2.py` | Predict post-return sign; price-only vs analyst-augmented features; leakage guard on train windows; logistic regression / random forest. |
 
 ### 2. Frozen data and outputs
 
@@ -107,8 +107,8 @@ Reported graded results are defined by the frozen `datasets/` files shipped with
 ## Research design (short)
 
 - **Event study:** sign-adjusted pre vs post returns at 10/30/60 trading sessions (30-day primary).
-- **Experiment 1:** pre returns → analyst action direction (+/−); majority baseline; LR + RF; chronological split.
-- **Experiment 2:** post-return sign; price-only baseline vs analyst features; LR + RF; chronological split with label-window leakage guard (`train spy_pos + k < first_test_spy_pos`).
+- **Experiment 1:** pre returns → analyst action direction (+/−); majority baseline; logistic regression + random forest; chronological split.
+- **Experiment 2:** post-return sign; price-only baseline vs analyst features; logistic regression + random forest; chronological split with label-window leakage guard (`train spy_pos + k < first_test_spy_pos`).
 - Same-day reports collapsed to one stock-day event; overlap handled via clustered SEs + clean-before/after robustness cuts.
 
 ## Universe
