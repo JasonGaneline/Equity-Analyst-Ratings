@@ -17,11 +17,11 @@ import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 
+from analysis import event_study, experiment1, experiment2
+
 ROOT = Path(__file__).resolve().parent
-CODE = ROOT / "code"
 DATASETS = ROOT / "datasets"
 RESULTS = ROOT / "results"
-sys.path.insert(0, str(CODE))
 
 
 def check_datasets():
@@ -52,11 +52,6 @@ def main():
         sys.exit(1)
 
     status = {"started_utc": datetime.now(timezone.utc).isoformat(), "steps": {}}
-
-    # Import after path setup
-    import event_study
-    import experiment1
-    import experiment2
 
     for name, fn in [
         ("event_study", event_study.run),

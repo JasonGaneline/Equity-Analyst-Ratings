@@ -42,10 +42,10 @@ The repo has four layers: **(1) graded analysis**, **(2) frozen data**, **(3) op
 |---|---|
 | `run_analysis.py` | Single offline entrypoint. Checks `datasets/`, runs event study + Exp 1 + Exp 2, writes `results/`, prints PASS/FAIL. |
 | `requirements.txt` | Python dependencies for the graded path. |
-| `code/paths.py` | Shared paths to `datasets/` and `results/`. |
-| `code/event_study.py` | Sign-adjusted pre vs post tests at 10/30/60 days; ticker-clustered CIs; clean-before/after robustness; figures. |
-| `code/experiment1.py` | Predict analyst-event direction from pre-report returns (majority / logistic regression / random forest; chronological split). |
-| `code/experiment2.py` | Predict post-return sign; price-only vs analyst-augmented features; leakage guard on train windows; logistic regression / random forest. |
+| `analysis/paths.py` | Shared paths to `datasets/` and `results/`. |
+| `analysis/event_study.py` | Sign-adjusted pre vs post tests at 10/30/60 days; ticker-clustered CIs; clean-before/after robustness; figures. |
+| `analysis/experiment1.py` | Predict analyst-event direction from pre-report returns (majority / logistic regression / random forest; chronological split). |
+| `analysis/experiment2.py` | Predict post-return sign; price-only vs analyst-augmented features; leakage guard on train windows; logistic regression / random forest. |
 
 ### 2. Frozen data and outputs
 

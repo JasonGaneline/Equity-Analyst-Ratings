@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from paths import EVENTS, FIGURES, HORIZONS, PRIMARY_HORIZON, RESULTS
+from .paths import EVENTS, FIGURES, HORIZONS, PRIMARY_HORIZON, RESULTS
 
 
 def _clustered_mean_se(values: pd.Series, clusters: pd.Series):

@@ -22,7 +22,7 @@ from sklearn.metrics import accuracy_score, f1_score, classification_report
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from paths import EVENTS, HORIZONS, RESULTS
+from .paths import EVENTS, HORIZONS, RESULTS
 
 PRE_COLS = [f"pre_ret_{k}" for k in HORIZONS]
 
