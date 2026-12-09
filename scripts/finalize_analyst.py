@@ -18,15 +18,16 @@ Decisions (see README.md):
   - Ambiguous labels (Mixed, missing) are flagged, never forced into a tier.
 
 Usage:
-  python finalize_analyst.py
+  python scripts/finalize_analyst.py
 """
 
 from pathlib import Path
 
 import pandas as pd
 
-BUILD = Path("data_check")   # rebuild intermediates / audits
-DATASETS = Path("datasets")  # graded analysis inputs
+ROOT = Path(__file__).resolve().parents[1]
+BUILD = ROOT / "data_check"   # rebuild intermediates / audits
+DATASETS = ROOT / "datasets"  # graded analysis inputs
 
 # --- Deterministic rating-label -> tier map (descriptive only) ---
 BULLISH = {

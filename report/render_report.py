@@ -4,7 +4,7 @@ render_report.py -- Render CS439_Interim_Report.md to PDF via reportlab.
 Minimal Markdown subset supported: # title, ## headings, **bold**, `code`,
 - bullets, | tables |, and ![alt](path) figures. Run:
   pip install reportlab
-  python render_report.py
+  python report/render_report.py
 """
 
 import html
@@ -19,8 +19,9 @@ from reportlab.platypus import (Image, PageBreak, Paragraph, SimpleDocTemplate,
                                 Spacer, Table, TableStyle)
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
 
-SRC = Path("CS439_Interim_Report.md")
-DST = Path("CS439_Interim_Report.pdf")
+REPORT = Path(__file__).resolve().parent
+SRC = REPORT / "CS439_Interim_Report.md"
+DST = REPORT / "CS439_Interim_Report.pdf"
 
 
 def clean(s: str) -> str:

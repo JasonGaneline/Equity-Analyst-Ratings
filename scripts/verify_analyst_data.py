@@ -19,9 +19,9 @@ What it does
 
 Usage
   pip install yfinance pandas requests
-  python verify_analyst_data.py
+  python scripts/verify_analyst_data.py
   # optional probes:
-  FINNHUB_API_KEY=xxx MASSIVE_API_KEY=yyy python verify_analyst_data.py
+  FINNHUB_API_KEY=xxx MASSIVE_API_KEY=yyy python scripts/verify_analyst_data.py
 """
 
 import os
@@ -31,10 +31,11 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[1]
 START_DATE = "2023-01-01"
 END_DATE = "2026-10-31"          # leave room for +60 trading-day post windows
-OUT = Path("data_check")         # rebuild intermediates (raw/clean)
-DATASETS = Path("datasets")      # graded analysis inputs (no duplicates)
+OUT = ROOT / "data_check"        # rebuild intermediates (raw/clean)
+DATASETS = ROOT / "datasets"     # graded analysis inputs (no duplicates)
 
 # --- Universe (edit to match your final list; chosen by business type as of Jan 2023) ---
 GROUPS = {

@@ -10,7 +10,7 @@ Reads graded inputs from datasets/; writes EDA-only outputs to data_check/:
   eda_summary.txt, eda_*.csv, figures/*.png
 
 Usage:
-  python eda_week2.py
+  python scripts/eda_week2.py
 """
 
 from pathlib import Path
@@ -18,8 +18,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATASETS = Path("datasets")
-OUT = Path("data_check")
+ROOT = Path(__file__).resolve().parents[1]
+DATASETS = ROOT / "datasets"
+OUT = ROOT / "data_check"
 FIG = OUT / "figures"
 HORIZONS = [10, 30, 60]
 

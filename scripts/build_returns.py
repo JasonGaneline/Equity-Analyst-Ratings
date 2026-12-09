@@ -24,7 +24,7 @@ Outputs:
   datasets/return_missingness_by_horizon.csv
 
 Usage:
-  python build_returns.py
+  python scripts/build_returns.py
 """
 
 from pathlib import Path
@@ -32,7 +32,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATASETS = Path("datasets")
+ROOT = Path(__file__).resolve().parents[1]
+DATASETS = ROOT / "datasets"
 HORIZONS = [10, 30, 60]
 PATH = range(-60, 61)
 

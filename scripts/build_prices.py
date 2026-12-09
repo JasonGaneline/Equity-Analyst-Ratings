@@ -24,7 +24,7 @@ Outputs:
 
 Usage:
   pip install yfinance pandas
-  python build_prices.py
+  python scripts/build_prices.py
 """
 
 import json
@@ -36,10 +36,11 @@ import pandas as pd
 
 from verify_analyst_data import GROUPS
 
+ROOT = Path(__file__).resolve().parents[1]
 START_DATE = "2023-01-01"
 REQUESTED_END = "2027-03-31"  # deliberately in the future; Yahoo returns only actuals
-DATASETS = Path("datasets")   # graded analysis inputs
-BUILD = Path("data_check")    # rebuild diagnostics only
+DATASETS = ROOT / "datasets"  # graded analysis inputs
+BUILD = ROOT / "data_check"   # rebuild diagnostics only
 HORIZONS = [10, 30, 60]
 
 

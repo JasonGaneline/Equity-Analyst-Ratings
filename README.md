@@ -1,4 +1,4 @@
-﻿# Equity Analyst Ratings (CS439)
+# Equity Analyst Ratings (CS439)
 
 **Do sell-side analyst upgrades/downgrades and price-target revisions follow past price moves or predict future ones?**
 
@@ -65,27 +65,27 @@ The repo has four layers: **(1) graded analysis**, **(2) frozen data**, **(3) op
 
 ### 3. Optional data rebuild (NOT required to grade)
 
-These scripts show how `datasets/` was built from Yahoo. They need network access and `yfinance`. Graders should **not** need them if `datasets/` is present.
+Scripts under `scripts/` show how `datasets/` was built from Yahoo. They need network access and `yfinance`. Graders should **not** need them if `datasets/` is present.
 
 | File | Role |
 |---|---|
-| `verify_analyst_data.py` | Pull Yahoo analyst actions; clean to 2023–2026; assign event days; collapse same-day reports; write intermediates + `datasets/event_days.csv`. |
-| `finalize_analyst.py` | Add descriptive rating tiers; write `datasets/actions_week2_final.csv`; direction-0 audit + QA text under `data_check/`. |
-| `build_prices.py` | Download daily prices; write `datasets/prices_daily.csv` and cutoff metadata; coverage diagnostic under `data_check/`. |
-| `build_returns.py` | Join events to prices; compute return features and flags → `datasets/events_with_returns.csv`. |
-| `eda_week2.py` | Descriptive EDA only; writes plots/tables under `data_check/` (not the graded formal analysis). |
-| `check_prices.py` | Early Week 1 price-calendar diagnostic (superseded by `build_prices.py`; kept for reference). |
+| `scripts/verify_analyst_data.py` | Pull Yahoo analyst actions; clean to 2023–2026; assign event days; collapse same-day reports; write intermediates + `datasets/event_days.csv`. |
+| `scripts/finalize_analyst.py` | Add descriptive rating tiers; write `datasets/actions_week2_final.csv`; direction-0 audit + QA text under `data_check/`. |
+| `scripts/build_prices.py` | Download daily prices; write `datasets/prices_daily.csv` and cutoff metadata; coverage diagnostic under `data_check/`. |
+| `scripts/build_returns.py` | Join events to prices; compute return features and flags → `datasets/events_with_returns.csv`. |
+| `scripts/eda_week2.py` | Descriptive EDA only; writes plots/tables under `data_check/` (not the graded formal analysis). |
+| `scripts/check_prices.py` | Early Week 1 price-calendar diagnostic (superseded by `build_prices.py`; kept for reference). |
 | `data_check/` | Rebuild intermediates and EDA/audits only (`yahoo_raw_*`, `actions_2023_on_clean`, `direction0_audit`, `eda_*`, etc.). |
 
 Refresh order (optional):
 
 ```powershell
 pip install yfinance requests
-python verify_analyst_data.py
-python finalize_analyst.py
-python build_prices.py
-python build_returns.py
-python eda_week2.py
+python scripts/verify_analyst_data.py
+python scripts/finalize_analyst.py
+python scripts/build_prices.py
+python scripts/build_returns.py
+python scripts/eda_week2.py
 ```
 
 Reported graded results are defined by the frozen `datasets/` files shipped with the submission.
@@ -95,12 +95,12 @@ Reported graded results are defined by the frozen `datasets/` files shipped with
 | Path | Role |
 |---|---|
 | `report/CONTRIBUTION_STATEMENT.md` | Individual contributions (group requirement). |
-| `report/` | Place the final report PDF here for packaging. |
-| `CS439 Interim Report.pdf` | Interim submission draft. |
-| `Prosposal - CS439.pdf` | Original project proposal. |
-| `InterimReport.pdf` | Course interim-report guidelines. |
-| `Data_Science_Project_Evaluation_Rubric.pdf` | Final project rubric / Codebench checklist. |
-| `render_report.py` | Helper used to render an interim Markdown report to PDF (not part of graded analysis). |
+| `report/` | Report packaging folder (final PDF goes here). |
+| `report/CS439 Interim Report.pdf` | Interim submission draft. |
+| `report/Prosposal - CS439.pdf` | Original project proposal. |
+| `report/InterimReport.pdf` | Course interim-report guidelines. |
+| `report/Data_Science_Project_Evaluation_Rubric.pdf` | Final project rubric / Codebench checklist. |
+| `report/render_report.py` | Helper used to render an interim Markdown report to PDF (not part of graded analysis). |
 
 ---
 
