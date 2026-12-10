@@ -14,7 +14,12 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, f1_score, classification_report
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
+)
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -50,17 +55,36 @@ def chrono_split(df, frac_train=0.70):
     return train_idx, test_idx, cut_day
 
 
-def evaluate(y_true, y_pred, name):
+def _safe_div(num: float, den: float) -> float:
+    return float(num / den) if den else 0.0
+
+
+def confusion_metrics(y_true, y_pred) -> dict:
+    """TP/FP/FN/TN counts and TPR/FPR/FNR/TNR (positive = upgrade)."""
+    tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
     return {
+        "TP": int(tp),
+        "FP": int(fp),
+        "FN": int(fn),
+        "TN": int(tn),
+        "TPR": _safe_div(tp, tp + fn),
+        "FPR": _safe_div(fp, fp + tn),
+        "FNR": _safe_div(fn, fn + tp),
+        "TNR": _safe_div(tn, tn + fp),
+    }
+
+
+def evaluate(y_true, y_pred, name):
+    row = {
         "model": name,
         "accuracy": float(accuracy_score(y_true, y_pred)),
         "f1_pos": float(f1_score(y_true, y_pred, pos_label=1, zero_division=0)),
         "f1_neg": float(f1_score(y_true, y_pred, pos_label=0, zero_division=0)),
         "f1_macro": float(f1_score(y_true, y_pred, average="macro", zero_division=0)),
         "n_test": int(len(y_true)),
-        "pred_pos_rate": float(np.mean(y_pred)),
-        "true_pos_rate": float(np.mean(y_true)),
     }
+    row.update(confusion_metrics(y_true, y_pred))
+    return row
 
 
 def run():
@@ -85,10 +109,14 @@ def run():
         class_weight="balanced_subsample", random_state=42, n_jobs=-1,
     )
     rf.fit(Xtr, ytr)
-    rows.append(evaluate(yte, rf.predict(Xte), "random_forest"))
+    rf_pred = rf.predict(Xte)
+    rows.append(evaluate(yte, rf_pred, "random_forest"))
 
     out = pd.DataFrame(rows)
-    out.to_csv(RESULTS / "experiment1_metrics.csv", index=False)
+    metric_cols = ["model", "accuracy", "f1_pos", "f1_neg", "f1_macro", "n_test"]
+    confusion_cols = ["model", "TP", "FP", "FN", "TN", "TPR", "FPR", "FNR", "TNR", "n_test"]
+    out[metric_cols].to_csv(RESULTS / "experiment1_metrics.csv", index=False)
+    out[confusion_cols].to_csv(RESULTS / "experiment1_confusion.csv", index=False)
 
     # group-wise RF for comparative depth
     group_rows = []
@@ -100,8 +128,9 @@ def run():
     pd.DataFrame(group_rows).to_csv(RESULTS / "experiment1_by_group.csv", index=False)
 
     report = classification_report(
-        yte, rf.predict(Xte), target_names=["neg", "pos"], digits=3, zero_division=0
+        yte, rf_pred, target_names=["neg", "pos"], digits=3, zero_division=0
     )
+    rf_cm = out.loc[out["model"] == "random_forest"].iloc[0]
     meta = {
         "experiment": 1,
         "target": "analyst action direction (+1 pos / 0 neg from net_direction)",
@@ -111,16 +140,40 @@ def run():
         "n_test": int(len(test_idx)),
         "majority_label": majority,
         "classification_report_rf": report,
+        "rate_definitions": {
+            "TPR": "TP / (TP + FN)",
+            "TNR": "TN / (TN + FP)",
+            "FPR": "FP / (FP + TN)",
+            "FNR": "FN / (FN + TP)",
+            "positive_class": "upgrade (y=1)",
+            "negative_class": "downgrade (y=0)",
+        },
     }
     (RESULTS / "experiment1_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+
+    cm_block = (
+        "\nConfusion matrix rates (positive = upgrade):\n"
+        "  TPR = TP/(TP+FN), TNR = TN/(TN+FP), FPR = FP/(FP+TN), FNR = FN/(FN+TP)\n\n"
+        + out[confusion_cols].to_string(index=False)
+        + "\n\nRF confusion matrix (counts):\n"
+        f"  TP={int(rf_cm['TP'])}  FP={int(rf_cm['FP'])}\n"
+        f"  FN={int(rf_cm['FN'])}  TN={int(rf_cm['TN'])}\n"
+        f"  TPR={rf_cm['TPR']:.4f}  FPR={rf_cm['FPR']:.4f}  "
+        f"FNR={rf_cm['FNR']:.4f}  TNR={rf_cm['TNR']:.4f}\n"
+    )
     (RESULTS / "experiment1_summary.txt").write_text(
         "Experiment 1 (predict analyst direction from pre returns)\n"
         f"Chronological split; train events before {cut_day.date()}; "
         f"n_train={len(train_idx)}, n_test={len(test_idx)}\n\n"
-        + out.to_string(index=False) + "\n\nRF classification report:\n" + report,
+        + out[metric_cols].to_string(index=False)
+        + "\n"
+        + cm_block
+        + "\nRF classification report:\n"
+        + report,
         encoding="utf-8",
     )
-    print(out.to_string(index=False))
+    print(out[metric_cols].to_string(index=False))
+    print(cm_block)
     return out
 
 

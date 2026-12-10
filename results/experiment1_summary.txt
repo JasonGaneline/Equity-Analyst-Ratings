@@ -1,10 +1,23 @@
 Experiment 1 (predict analyst direction from pre returns)
 Chronological split; train events before 2025-12-05; n_train=2988, n_test=1283
 
-              model  accuracy   f1_pos   f1_neg  f1_macro  n_test  pred_pos_rate  true_pos_rate
-  majority_baseline  0.696804 0.821314 0.000000  0.410657    1283       1.000000       0.696804
-logistic_regression  0.822292 0.864286 0.742664  0.803475    1283       0.612627       0.696804
-      random_forest  0.830865 0.872876 0.747381  0.810129    1283       0.633671       0.696804
+              model  accuracy   f1_pos   f1_neg  f1_macro  n_test
+  majority_baseline  0.696804 0.821314 0.000000  0.410657    1283
+logistic_regression  0.822292 0.864286 0.742664  0.803475    1283
+      random_forest  0.830865 0.872876 0.747381  0.810129    1283
+
+Confusion matrix rates (positive = upgrade):
+  TPR = TP/(TP+FN), TNR = TN/(TN+FP), FPR = FP/(FP+TN), FNR = FN/(FN+TP)
+
+              model  TP  FP  FN  TN      TPR      FPR      FNR      TNR  n_test
+  majority_baseline 894 389   0   0 1.000000 1.000000 0.000000 0.000000    1283
+logistic_regression 726  60 168 329 0.812081 0.154242 0.187919 0.845758    1283
+      random_forest 745  68 149 321 0.833333 0.174807 0.166667 0.825193    1283
+
+RF confusion matrix (counts):
+  TP=745  FP=68
+  FN=149  TN=321
+  TPR=0.8333  FPR=0.1748  FNR=0.1667  TNR=0.8252
 
 RF classification report:
               precision    recall  f1-score   support
