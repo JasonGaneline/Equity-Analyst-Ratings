@@ -17,15 +17,15 @@ Install once (shell), or use the first cell of the notebook:
 pip install -r requirements.txt
 ```
 
-Working directory must be the project root. Then use **any** of these:
+Working directory must be the project root. Then use any of these:
 
-**1. Shell / terminal**
+**1. Run From Shell / terminal**
 
 ```bash
 python run_analysis.py
 ```
 
-**2. Jupyter notebook**
+**2. Run From Jupyter notebook**
 
 Open `run_analysis.ipynb` and **Run All**. It installs deps (optional cell) then runs:
 
@@ -34,9 +34,7 @@ import run_analysis
 code = run_analysis.main()
 ```
 
-This path does **not** call `sys.exit`, so you will not see a red `SystemExit: 0` after a successful PASS.
-
-**3. Codebench / IPython console**
+**3. Run From Codebench / IPython console**
 
 If you already see an `In [ ]:` prompt, do **not** type `python run_analysis.py` (that is a shell command and raises `SyntaxError`). Prefer:
 

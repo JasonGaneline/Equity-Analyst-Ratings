@@ -1,5 +1,5 @@
 {
-  "source": "C:\\Documents\\CS439\\Equity_Analyst_Ratings\\datasets\\events_with_returns.csv",
+  "source": "/Users/jdereka27/Documents/IdeaProjects/EquityAnalystRatingsProject/Equity-Analyst-Ratings/datasets/events_with_returns.csv",
   "horizons": [
     10,
     30,
