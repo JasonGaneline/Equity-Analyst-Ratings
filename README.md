@@ -6,20 +6,76 @@ By Jason Ganeline and Jonathan Dereka (Fall 2026).
 
 ## For graders (primary path — offline, no API keys)
 
-Frozen CSVs in `datasets/` are sufficient. **Do not require live Yahoo Finance.**
+Frozen CSVs in `datasets/` are sufficient. **Do not require live Yahoo Finance.**  
+Working directory must be the project root (same folder as `run_analysis.py`, next to `analysis/` and `datasets/`).
 
-```powershell
+### How to run
+
+Install once (shell), or use the first cell of the notebook:
+
+```bash
 pip install -r requirements.txt
+```
+
+Working directory must be the project root. Then use **any** of these:
+
+**1. Shell / terminal**
+
+```bash
 python run_analysis.py
 ```
 
-This runs:
-1. Formal event-study (sign-adjusted pre vs post returns, clustered CIs)
-2. Experiment 1 — predict analyst direction from pre-report returns (majority / logistic regression / random forest)
-3. Experiment 2 — predict post-return sign; price-only vs analyst-augmented (majority / logistic regression / random forest)
+**2. Jupyter notebook**
 
-Outputs land in `results/` (tables + `results/figures/`).  
-Status file: `results/reproducibility_status.json` (`overall: PASS` expected).
+Open `run_analysis.ipynb` and **Run All**. It installs deps (optional cell) then runs:
+
+```python
+import run_analysis
+code = run_analysis.main()
+```
+
+This path does **not** call `sys.exit`, so you will not see a red `SystemExit: 0` after a successful PASS.
+
+**3. Codebench / IPython console**
+
+If you already see an `In [ ]:` prompt, do **not** type `python run_analysis.py` (that is a shell command and raises `SyntaxError`). Prefer:
+
+```python
+import run_analysis
+run_analysis.main()
+```
+
+Or:
+
+```python
+%run -e run_analysis.py
+```
+
+(`-e` ignores the normal script `sys.exit` so IPython does not show it as an error.)
+
+### What happens when you run it
+
+`run_analysis.py` is the only entrypoint. It checks that required files exist under `datasets/`, then imports and runs three modules from `analysis/` in order:
+
+1. **`analysis/event_study.py` (event study)** — Compares sign-adjusted stock moves *before* vs *after* analyst upgrades/downgrades at 10 / 30 / 60 trading days (30-day primary). Tests whether prices move more before the rating than after (follow vs predict).
+2. **`analysis/experiment1.py` (Exp 1)** — Uses recent pre-rating returns to predict whether the rating day is an upgrade or downgrade. Fits majority baseline, logistic regression, and random forest on a chronological train/test split.
+3. **`analysis/experiment2.py` (Exp 2)** — Predicts whether the stock goes up or down *after* the rating. Compares a price-only model to the same model plus analyst features (direction + price-target change). Again majority / logistic regression / random forest, with a leakage guard so training outcomes do not overlap the test period.
+
+Shared paths live in `analysis/paths.py`. Input is mainly `datasets/events_with_returns.csv`.
+
+### Where results are written
+
+All outputs are overwritten under `results/`:
+
+| Output | Contents |
+|---|---|
+| `results/reproducibility_status.json` | PASS/FAIL for each step + overall (`PASS` expected) |
+| `results/event_study_*.csv/.txt/.json` | Event-study tables and summary |
+| `results/experiment1_*.csv/.txt/.json` | Exp 1 metrics and summary |
+| `results/experiment2_*.csv/.txt/.json` | Exp 2 metrics and summary |
+| `results/figures/` | Event-study plots (`event_study_before_after.png`, `signed_cumulative_paths_ci.png`) |
+
+The console also prints each step’s PASS/FAIL and ends with `OVERALL: PASS` when successful.
 
 ### Dependencies
 See `requirements.txt` (`pandas`, `numpy`, `scikit-learn`, `scipy`, `matplotlib`).  
@@ -41,6 +97,7 @@ The repo has four layers: **(1) graded analysis**, **(2) frozen data**, **(3) op
 | File | Role |
 |---|---|
 | `run_analysis.py` | Single offline entrypoint. Checks `datasets/`, runs event study + Exp 1 + Exp 2, writes `results/`, prints PASS/FAIL. |
+| `run_analysis.ipynb` | Same pipeline for Jupyter/Codebench (calls `run_analysis.main()`). |
 | `requirements.txt` | Python dependencies for the graded path. |
 | `analysis/paths.py` | Shared paths to `datasets/` and `results/`. |
 | `analysis/event_study.py` | Sign-adjusted pre vs post tests at 10/30/60 days; ticker-clustered CIs; clean-before/after robustness; figures. |

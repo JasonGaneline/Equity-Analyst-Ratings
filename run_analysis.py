@@ -5,6 +5,10 @@ Usage (from repo root):
   pip install -r requirements.txt
   python run_analysis.py
 
+Or from Jupyter / IPython:
+  import run_analysis
+  run_analysis.main()
+
 Reads frozen CSVs in datasets/ and writes tables/figures to results/.
 Optional Yahoo refresh scripts are NOT required to grade.
 """
@@ -19,7 +23,11 @@ from pathlib import Path
 
 from analysis import event_study, experiment1, experiment2
 
-ROOT = Path(__file__).resolve().parent
+try:
+    ROOT = Path(__file__).resolve().parent
+except NameError:
+    ROOT = Path.cwd()
+
 DATASETS = ROOT / "datasets"
 RESULTS = ROOT / "results"
 
@@ -35,7 +43,7 @@ def check_datasets():
     return missing
 
 
-def main():
+def main() -> int:
     RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / "figures").mkdir(parents=True, exist_ok=True)
 
@@ -49,7 +57,7 @@ def main():
         for f in missing:
             print(f"  - datasets/{f}")
         print("Restore missing files under datasets/ (graded inputs) and rerun.")
-        sys.exit(1)
+        return 1
 
     status = {"started_utc": datetime.now(timezone.utc).isoformat(), "steps": {}}
 
@@ -78,8 +86,8 @@ def main():
         print(f"  {k}: {v}")
     print(f"Outputs written under: {RESULTS}")
     print("=" * 64)
-    sys.exit(0 if all_pass else 1)
+    return 0 if all_pass else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
