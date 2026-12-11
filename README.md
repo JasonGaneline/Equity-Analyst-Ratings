@@ -6,12 +6,20 @@ By Jason Ganeline and Jonathan Dereka (Fall 2026).
 
 ## For graders (primary path — offline, no API keys)
 
-Frozen CSVs in `datasets/` are sufficient. **Do not require live Yahoo Finance.**  
+**Important: download `datasets/` from GitHub before running.**  
+If this Codebench / submission package does not already include the `datasets/` folder, get it from the public repo:
+
+- **Repo:** https://github.com/JasonGaneline/Equity-Analyst-Ratings  
+- **Zip download:** https://github.com/JasonGaneline/Equity-Analyst-Ratings/archive/refs/heads/main.zip  
+
+Place the `datasets/` folder in the project root so it sits next to `run_analysis.py` and `analysis/`. Graded analysis uses those frozen CSVs only. **Do not require live Yahoo Finance or API keys.**
+
 Working directory must be the project root (same folder as `run_analysis.py`, next to `analysis/` and `datasets/`).
 
 ### How to run
 
-Install once (shell), or use the first cell of the notebook:
+1. Make sure `datasets/` is present (download from GitHub if needed — see above).  
+2. Install once (shell), or use the first cell of the notebook:
 
 ```bash
 pip install -r requirements.txt
@@ -81,6 +89,7 @@ See `requirements.txt` (`pandas`, `numpy`, `scikit-learn`, `scipy`, `matplotlib`
 
 ### Data
 - Graded inputs: `datasets/` only (as-of **2026-12-04**)
+- If `datasets/` is missing from the local package, download it from https://github.com/JasonGaneline/Equity-Analyst-Ratings (or the zip link above) and put it in the project root
 - Incomplete post windows are excluded per horizon inside the analysis (no future prices required)
 - No API keys
 
